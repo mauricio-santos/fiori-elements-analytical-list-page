@@ -1,0 +1,28 @@
+{
+  "generationParameters": {
+    "generationDate": "Mon Jun 01 2026 11:53:53 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://s4h22.sap4practice.com:8007/sap/opu/odata/sap/Z_FLIGHTS_CDS",
+    "appName": "flight",
+    "appTitle": "Flight Analytical List Page",
+    "appDescription": "Flight Analytical List Page Project",
+    "appNamespace": "",
+    "ui5Theme": "sap_fiori_3",
+    "ui5Version": "1.78.9",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.25.0",
+    "template": "Analytical List Page V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Z_FLIGHTS"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}
