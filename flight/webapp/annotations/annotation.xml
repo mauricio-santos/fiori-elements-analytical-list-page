@@ -48,6 +48,16 @@
                     </Record>
                 </Annotation>
 
+                <!-- Compact Filter - Selection Fields -->
+                <Annotation Term="UI.SelectionFields" >
+                    <Collection>
+                        <PropertyPath>Airline</PropertyPath>
+                        <PropertyPath>CalendarMonth</PropertyPath>
+                        <PropertyPath>CalendarYear</PropertyPath>
+                        <PropertyPath>Currency</PropertyPath>
+                    </Collection>
+                </Annotation>
+
                 <!-- Line Item -->
                 <Annotation Term="UI.LineItem" Qualifier="Table">
                     <Collection>
@@ -117,6 +127,76 @@
                     </Record>
                 </Annotation>
 
+            </Annotations>
+
+            <!-- ################ Value List for Selection Fields ################ -->
+            <!-- Airline Value List - Compact Filter -->
+            <Annotations Target="SAP.Z_FLIGHTSType/Airline">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="Airline"/>
+
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Airline"/>
+                                    <PropertyValue Property="ValueListProperty" String="Airline_ID"/>
+                                </Record>
+
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AirlineText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- Calendar Month Value List - Compact Filter -->
+            <Annotations Target="SAP.Z_FLIGHTSType/CalendarMonth">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="CalendarMonth"/>
+
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CalendarMonth"/>
+                                    <PropertyValue Property="ValueListProperty" String="CalendarMonth_ID"/>
+                                </Record>
+
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CalendarMonthText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- Calendar Year Value List - Compact Filter -->
+            <Annotations Target="SAP.Z_FLIGHTSType/CalendarYear">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="CalendarYear"/>
+
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CalendarYear"/>
+                                    <PropertyValue Property="ValueListProperty" String="CalendarYear_ID"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- Set default value for Currency -->
+            <Annotations Target="SAP.Z_FLIGHTSType/Currency">
+                <Annotation Term="Common.FilterDefaultValue">
+                    <String>EUR</String>
+                </Annotation>
             </Annotations>
 
         </Schema>
