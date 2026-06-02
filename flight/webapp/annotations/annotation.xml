@@ -58,6 +58,101 @@
                     </Collection>
                 </Annotation>
 
+                <!-- Visual Filter: Line Chart -->
+                <Annotation Term="UI.Chart" Qualifier="VisualFilterLine">
+                    <Record Type="UI.ChartDefinitionType">
+                        <PropertyValue Property="ChartType" EnumMember="UI.ChartType/Line"/>
+
+                        <PropertyValue Property="Dimensions">
+                            <Collection>
+                                <PropertyPath>CalendarMonth</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+
+                        <PropertyValue Property="Measures">
+                            <Collection>
+                                <PropertyPath>BookingPrice</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.PresentationVariant" Qualifier="VisualFilterLine">
+                    <Record Type="UI.PresentationVariantType">
+                        <PropertyValue Property="SortOrder">
+                            <Collection>
+                                <Record Type="Common.SortOrderType">
+                                    <PropertyValue Property="Property" PropertyPath="CalendarMonth"/>
+                                    <PropertyValue Property="Descending" Bool="true"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Visualizations">
+                            <Collection>
+                                <AnnotationPath>@UI.Chart#VisualFilterLine</AnnotationPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Visual Filter: Bar Chart -->
+                <Annotation Term="UI.Chart" Qualifier="VisualFilterBar">
+                    <Record Type="UI.ChartDefinitionType">
+                        <PropertyValue Property="ChartType" EnumMember="UI.ChartType/Bar"/>
+
+                        <PropertyValue Property="Dimensions">
+                            <Collection>
+                                <PropertyPath>CalendarYear</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+
+                        <PropertyValue Property="Measures">
+                            <Collection>
+                                <PropertyPath>WeightOfLuggage</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.PresentationVariant" Qualifier="VisualFilterBar">
+                    <Record Type="UI.PresentationVariantType">
+                        <PropertyValue Property="Visualizations">
+                            <Collection>
+                                <AnnotationPath>@UI.Chart#VisualFilterBar</AnnotationPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Visual Filter: Donut Chart -->
+                <Annotation Term="UI.Chart" Qualifier="VisualFilterDonut">
+                    <Record Type="UI.ChartDefinitionType">
+                        <PropertyValue Property="ChartType" EnumMember="UI.ChartType/Donut"/>
+
+                        <PropertyValue Property="Dimensions">
+                            <Collection>
+                                <PropertyPath>Airline</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+
+                        <PropertyValue Property="Measures">
+                            <Collection>
+                                <PropertyPath>TotalOfBooking</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.PresentationVariant" Qualifier="VisualFilterDonut">
+                    <Record Type="UI.PresentationVariantType">
+                        <PropertyValue Property="Visualizations">
+                            <Collection>
+                                <AnnotationPath>@UI.Chart#VisualFilterDonut</AnnotationPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
                 <!-- Line Item -->
                 <Annotation Term="UI.LineItem" Qualifier="Table">
                     <Collection>
@@ -198,6 +293,66 @@
                     <String>EUR</String>
                 </Annotation>
             </Annotations>
+
+            <!-- ################ Value List for Visual Filter Line ################ -->
+            <Annotations Target="SAP.Z_FLIGHTSType/CalendarMonth">
+                <Annotation Term="Common.ValueList" Qualifier="VisualFilterLine">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="Z_FLIGHTS"/>
+
+                        <PropertyValue Property="PresentationVariantQualifier" String="VisualFilterLine"/>
+
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CalendarMonth"/>
+                                    <PropertyValue Property="ValueListProperty" String="CalendarMonth"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- ################ Value List for Visual Filter Bar ################ -->
+            <Annotations Target="SAP.Z_FLIGHTSType/CalendarYear">
+                <Annotation Term="Common.ValueList" Qualifier="VisualFilterBar">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="Z_FLIGHTS"/>
+                        
+                        <PropertyValue Property="PresentationVariantQualifier" String="VisualFilterBar"/>
+
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CalendarYear"/>
+                                    <PropertyValue Property="ValueListProperty" String="CalendarYear"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- ################ Value List for Visual Filter Donut ################ -->
+            <Annotations Target="SAP.Z_FLIGHTSType/Airline">
+                <Annotation Term="Common.ValueList" Qualifier="VisualFilterDonut">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="Z_FLIGHTS"/>
+                        
+                        <PropertyValue Property="PresentationVariantQualifier" String="VisualFilterDonut"/>
+
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Airline"/>
+                                    <PropertyValue Property="ValueListProperty" String="Airline"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                </Annotations>
 
         </Schema>
     </edmx:DataServices>
