@@ -13,6 +13,112 @@
     </edmx:Reference>
     <edmx:DataServices>
         <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+
+            <!-- ################ Global i18n ################ -->
+            <Annotations Target="SAP.Z_FLIGHTSType/TravelAgency">
+                <Annotation Term="Common.Label" String="{@i18n>travelAgency}"/>
+            </Annotations>
+
+            <Annotations Target="SAP.Z_FLIGHTSType/Customer">
+                <Annotation Term="Common.Label" String="{@i18n>customer}"/>
+            </Annotations>
+
+            <Annotations Target="SAP.Z_FLIGHTSType/BookNumber">
+                <Annotation Term="Common.Label" String="{@i18n>bookingNumber}"/>
+            </Annotations>
+
+            <Annotations Target="SAP.Z_FLIGHTSType/FlightDate">
+                <Annotation Term="Common.Label" String="{@i18n>flightDate}"/>
+            </Annotations>
+
+            <Annotations Target="SAP.Z_FLIGHTSType/BookingPrice">
+                <Annotation Term="Common.Label" String="{@i18n>bookingPrice}"/>
+            </Annotations>
+
+
+
+            <!-- ################ ANNOTATIONS Z_FLIGHTSType ################ -->
+            <Annotations Target="SAP.Z_FLIGHTSType" >
+
+                <!-- Header Info -->
+                <Annotation Term="UI.HeaderInfo" >
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="{@i18n>flight}"/>
+                        <PropertyValue Property="TypeNamePlural" String="{@i18n>flights}"/>
+                    </Record>
+                </Annotation>
+
+                <!-- Line Item -->
+                <Annotation Term="UI.LineItem" Qualifier="Table">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Airline"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="TravelAgency"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Customer"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="BookNumber"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="FlightDate"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="BookingPrice"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <!-- CHART Booking Price by FlightDate -->
+                <Annotation Term="UI.Chart" Qualifier="BookingPriceByFlightDate">
+                    <Record Type="UI.ChartDefinitionType">
+                        <PropertyValue Property="ChartType" EnumMember="UI.ChartType/Line"/>
+
+                        <PropertyValue Property="Dimensions">
+                            <Collection>
+                                <PropertyPath>FlightDate</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+
+                        <PropertyValue Property="DimensionAttributes">
+                            <Collection>
+                                <Record Type="UI.ChartDimensionAttributeType">
+                                    <PropertyValue Property="Role" EnumMember="UI.ChartDimensionRoleType/Category"/>
+                                    <PropertyValue Property="Dimension" PropertyPath="FlightDate"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+
+                        <PropertyValue Property="Measures">
+                            <Collection>
+                                <PropertyPath>BookingPrice</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Presentation Variant -->
+                <Annotation Term="UI.PresentationVariant" Qualifier="Main">
+                    <Record Type="UI.PresentationVariantType">
+                        <PropertyValue Property="Visualizations">
+                            <Collection>
+                                <AnnotationPath>@UI.LineItem#Table</AnnotationPath>
+                                <AnnotationPath>@UI.Chart#BookingPriceByFlightDate</AnnotationPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+            </Annotations>
+
         </Schema>
     </edmx:DataServices>
 </edmx:Edmx>

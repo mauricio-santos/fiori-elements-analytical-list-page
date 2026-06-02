@@ -35,7 +35,6 @@
         "type": "OData",
         "settings": {
           "annotations": [
-            "Z_FLIGHTS_CDS_VAN",
             "annotation"
           ],
           "localUri": "localService/mainService/metadata.xml",
@@ -94,7 +93,8 @@
           "refreshAfterChange": false,
           "metadataUrlParams": {
             "sap-value-list": "none"
-          }
+          },
+          "useBatch": false
         }
       },
       "@i18n": {
@@ -134,7 +134,9 @@
             "tableSettings": {
               "multiSelect": false
             },
-            "keyPerformanceIndicators": {}
+            "keyPerformanceIndicators": {},
+            "qualifier": "Main",
+            "defaultContentView": "charttable"
           }
         },
         "pages": {
