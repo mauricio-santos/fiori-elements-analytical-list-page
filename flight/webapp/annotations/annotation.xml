@@ -45,6 +45,18 @@
                     <Record Type="UI.HeaderInfoType">
                         <PropertyValue Property="TypeName" String="{@i18n>flight}"/>
                         <PropertyValue Property="TypeNamePlural" String="{@i18n>flights}"/>
+
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="Airline"/>
+                            </Record>
+                        </PropertyValue>
+
+                        <PropertyValue Property="Description">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="BookNumber"/>
+                            </Record>
+                        </PropertyValue>
                     </Record>
                 </Annotation>
 
@@ -222,6 +234,104 @@
                     </Record>
                 </Annotation>
 
+                <!-- ################ OBJECT PAGE ################ -->
+                 <!-- Field Group Airline -->
+                <Annotation Term="UI.FieldGroup" Qualifier="FieldGroupAirline">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Airline"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="BookNumber"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="BookingPrice"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="FlightConnection"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Field Group Customer -->
+                <Annotation Term="UI.FieldGroup" Qualifier="FieldGroupCustomer">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Customer"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="CustomerCountry"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="CustomerCity"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Field Group Travel Agency -->
+                <Annotation Term="UI.FieldGroup" Qualifier="FieldGroupTravelAgency">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="TravelAgency"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="TravelAgencyCountry"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="TravelAgencyCity"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Facets -->
+                <Annotation Term="UI.Facets" >
+                    <Collection>
+                        <Record Type="UI.CollectionFacet">
+
+                            <PropertyValue Property="Label" String="{@i18n>flightDetails}"/>
+
+                            <PropertyValue Property="Facets">
+                                <Collection>
+                                    <Record Type="UI.ReferenceFacet">
+                                    <PropertyValue Property="Label" String="{@i18n>airline}"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#FieldGroupAirline"/>
+                                    </Record>
+
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="{@i18n>customer}"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#FieldGroupCustomer"/>
+                                    </Record>
+
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="{@i18n>travelAgency}"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#FieldGroupTravelAgency"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                            
+                        </Record>
+                    </Collection>
+                </Annotation>
+
             </Annotations>
 
             <!-- ################ Value List for Selection Fields ################ -->
@@ -294,7 +404,8 @@
                 </Annotation>
             </Annotations>
 
-            <!-- ################ Value List for Visual Filter Line ################ -->
+            <!-- ################ Value List for Visual Filter ################ -->
+            <!-- Calendar Month Value List - Visual Filter -->
             <Annotations Target="SAP.Z_FLIGHTSType/CalendarMonth">
                 <Annotation Term="Common.ValueList" Qualifier="VisualFilterLine">
                     <Record Type="Common.ValueListType">
@@ -314,7 +425,7 @@
                 </Annotation>
             </Annotations>
 
-            <!-- ################ Value List for Visual Filter Bar ################ -->
+            <!-- Calendar Year Value List - Visual Filter -->
             <Annotations Target="SAP.Z_FLIGHTSType/CalendarYear">
                 <Annotation Term="Common.ValueList" Qualifier="VisualFilterBar">
                     <Record Type="Common.ValueListType">
@@ -334,7 +445,7 @@
                 </Annotation>
             </Annotations>
 
-            <!-- ################ Value List for Visual Filter Donut ################ -->
+            <!-- Airline Value List - Visual Filter -->
             <Annotations Target="SAP.Z_FLIGHTSType/Airline">
                 <Annotation Term="Common.ValueList" Qualifier="VisualFilterDonut">
                     <Record Type="Common.ValueListType">
